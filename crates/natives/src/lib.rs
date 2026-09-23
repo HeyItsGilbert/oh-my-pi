@@ -116,6 +116,7 @@ pub mod prof;
 #[cfg(not(target_family = "wasm"))]
 pub mod ps;
 #[cfg(not(target_family = "wasm"))]
+pub mod pshost;
 pub mod pty;
 #[cfg(not(target_family = "wasm"))]
 pub mod rawproc;
