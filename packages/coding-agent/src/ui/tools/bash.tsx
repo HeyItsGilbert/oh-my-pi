@@ -170,6 +170,8 @@ export interface ShellConfig<TArgs> {
 	readonly env?: (args: TArgs | undefined) => Record<string, unknown> | undefined;
 	/** Draw the status line in the frame's top edge. */
 	readonly header: boolean;
+	/** Syntax highlighting language for the command preview; defaults to `"bash"`. */
+	readonly lang?: string;
 }
 
 /** Collapsed output rows of a shell result. */
@@ -515,7 +517,7 @@ export function shellPresenter<TArgs>(config: ShellConfig<TArgs>): ToolPresenter
 								stream={!state.argsComplete && state.cancelled !== true}
 							/>
 						) : (
-							<RunInput source={cmd.text} role="omp.tool.bash.command" lang="bash" wrap />
+							<RunInput source={cmd.text} role="omp.tool.bash.command" lang={config.lang ?? "bash"} wrap />
 						)}
 						{started && <RunFoot state={state.cancelled ? "cancelled" : "running"} elapsedMs={state.elapsedMs} />}
 					</RunBox>
@@ -604,7 +606,7 @@ export function shellPresenter<TArgs>(config: ShellConfig<TArgs>): ToolPresenter
 							cwd={displayWorkdir(scriptCwd)}
 						/>
 					) : (
-						<RunInput source={cmd.text} role="omp.tool.bash.command" lang="bash" wrap />
+						<RunInput source={cmd.text} role="omp.tool.bash.command" lang={config.lang ?? "bash"} wrap />
 					)}
 					{commandNodes}
 					{source !== undefined && <RunSource label={source} role="omp.tool.bash.source" />}

@@ -10,6 +10,7 @@ export * from "./ask";
 export * from "./ast-edit";
 export * from "./ast-grep";
 export * from "./bash";
+export * from "./powershell";
 export type { BashRenderContext } from "../ui/tools/bash";
 export type { BashToolDetails, BashRenderArgs, ShellRendererConfig } from "./details/bash";
 export * from "./browser";
