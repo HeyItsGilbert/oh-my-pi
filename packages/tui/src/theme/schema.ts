@@ -26,6 +26,8 @@ export const FOREGROUND_KEYS = [
 	"customMessageLabel",
 	"toolTitle",
 	"toolOutput",
+	"toolPowerShell",
+	"toolWindowsPowerShell",
 	"mdHeading",
 	"mdLink",
 	"mdExtensionLink",
@@ -105,7 +107,8 @@ export function isForegroundKey(key: string): key is ForegroundKey {
 /**
  * Tokens a theme may leave out. `thinkingMax` falls back to `thinkingXhigh`,
  * `thinkingPersistent` and `btwMode` to `accent`, `mdExtensionLink` is derived from `mdLink` and
- * `text`, the rest paint in the terminal default.
+ * `text`, `toolPowerShell`/`toolWindowsPowerShell` from the official logos
+ * for the theme's surface brightness, the rest paint in the terminal default.
  */
 export const OPTIONAL_KEYS: Readonly<Record<string, true>> = {
 	assistantMessageText: true,
@@ -119,6 +122,8 @@ export const OPTIONAL_KEYS: Readonly<Record<string, true>> = {
 	subagent4: true,
 	subagent5: true,
 	subagent6: true,
+	toolPowerShell: true,
+	toolWindowsPowerShell: true,
 };
 
 export type SymbolPreset = "unicode" | "nerd" | "ascii";
