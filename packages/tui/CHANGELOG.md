@@ -3,6 +3,14 @@
 ## [Unreleased]
 
 ## [19.8.15] - 2026-12-27
+### Breaking Changes
+
+- `TerminalIdentity.glyphs` moved to `TerminalCapabilities.glyphs`: a Glyph Protocol confirmation now notifies `onCapabilities` listeners
+### Changed
+
+- Improved terminal rendering throughput and responsiveness by writing POSIX TTY frames asynchronously with backpressure, trimming unstyled trailing spaces, shifting synchronized inline and fullscreen scroll regions, and caching Markdown, diff hunk, and fullscreen transcript layout work ([#21365](https://github.com/can1357/oh-my-pi/pull/21365) by [@asuffield](https://github.com/asuffield)).
+- Added `AGENT_KILL_LABEL`, `InterruptReason` and `isInterruptReason` so hosts can tell a parent agent's kill apart from a user interrupt ([#20012](https://github.com/can1357/oh-my-pi/pull/20012) by [@nick-maderight](https://github.com/nick-maderight))
+- The `powershell` tool's success-header icon now distinguishes which PowerShell edition ran the command: `pwsh` gets its own icon, Windows PowerShell (`powershell.exe`) gets a different one
 
 ### Fixed
 

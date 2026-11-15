@@ -2,7 +2,7 @@
 /**
  * `powershell`: a pooled PowerShell host run, presented like `bash` (see
  * {@link shellPresenter}) with PowerShell syntax highlighting and a title
- * that tags a non-default host mode.
+ * that names the edition and a non-default host mode.
  */
 import { type ShellConfig, shellPresenter } from "./bash";
 import { registerToolPresenter } from "./registry";
@@ -13,10 +13,14 @@ export interface PowerShellArgs {
 	readonly cwd?: string;
 	readonly timeout?: number;
 	readonly host?: "session" | "ephemeral" | "new-session";
+	readonly edition?: "pwsh" | "powershell";
 }
 
 const config: ShellConfig<PowerShellArgs> = {
-	title: args => (args?.host && args.host !== "session" ? `PowerShell · ${args.host}` : "PowerShell"),
+	title: args => {
+		const name = args?.edition === "powershell" ? "Windows PowerShell" : "PowerShell";
+		return args?.host && args.host !== "session" ? `${name} · ${args.host}` : name;
+	},
 	command: args => args?.command,
 	cwd: args => args?.cwd,
 	header: false,

@@ -94,7 +94,7 @@ function paintBash(node: UiNode, cx: PaintContext): Block {
 		const command = nodeText(input);
 		const body =
 			commandPrefix && command.startsWith(`${commandPrefix} `) ? command.slice(commandPrefix.length + 1) : command;
-		lines = commandLines(theme, body, commandPrefix);
+		lines = commandLines(theme, body, commandPrefix, term.lang);
 	}
 	const inputRows = expanded ? lines : capLines(theme, lines, PREVIEW_WINDOW_ROWS);
 	const outcome = term.outcome;

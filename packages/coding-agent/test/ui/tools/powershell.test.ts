@@ -5,11 +5,12 @@ import { powershellPresenter } from "../../../src/ui/tools/powershell";
 import { ToolCall } from "../../../src/ui/transcript/tool-block";
 import { plainToolRows } from "./screens";
 
-/** The card title tags a non-default host mode (shown in compact/sidebar views). */
+/** The card title names the edition and tags a non-default host mode (shown in compact/sidebar views). */
 test.each([
 	[{ command: "Get-Process" }, "PowerShell"],
+	[{ command: "Get-Process", edition: "powershell" as const }, "Windows PowerShell"],
 	[{ command: "Get-Process", host: "ephemeral" as const }, "PowerShell · ephemeral"],
-	[{ command: "Get-Process", host: "new-session" as const }, "PowerShell · new-session"],
+	[{ command: "Get-Process", edition: "powershell" as const, host: "new-session" as const }, "Windows PowerShell · new-session"],
 ])("titles %p as %s", (args, title) => {
 	const call = new ToolCall({ id: "ps-1", name: "powershell", presenter: powershellPresenter, args });
 	call.updateResult({ content: [{ type: "text", text: "ok" }] }, false);

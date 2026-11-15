@@ -140,6 +140,8 @@ export interface BashTerm {
 	readonly look: "bash";
 	/** `cd <dir> && NAME="…"`: the dim part ahead of the command on the first line. */
 	readonly prefix: string;
+	/** Syntax highlighting language for the command rows; defaults to `"bash"`. */
+	readonly lang?: string;
 	/** A status line in the frame's top edge (`⢿ Shell`); bash draws none. */
 	readonly header: boolean;
 	/** The model's intent, after the header title. */
@@ -527,6 +529,7 @@ export function shellPresenter<TArgs>(config: ShellConfig<TArgs>): ToolPresenter
 				term: {
 					look: "bash",
 					prefix: cmd.prefix,
+					...(config.lang ? { lang: config.lang } : {}),
 					header: config.header,
 					...(intent ? { intent } : {}),
 				} satisfies BashTerm,
@@ -637,6 +640,7 @@ export function shellPresenter<TArgs>(config: ShellConfig<TArgs>): ToolPresenter
 				term: {
 					look: "bash",
 					prefix,
+					...(config.lang ? { lang: config.lang } : {}),
 					header: config.header,
 					...(intent ? { intent } : {}),
 					result: true,
