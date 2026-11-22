@@ -1094,6 +1094,7 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 		const approvalPatternsActive =
 			canToolAllowAvoidPrompt("bash", "exec", { settings: this.session.settings }) &&
 			this.#patternPolicies().session.rules.some(rule => rule.approval === "allow");
+		const powerShellMounted = toolCommandNames(this.session).includes("powershell");
 		return prompt.render(bashDescription, {
 			// The deadline an omitted `timeout` resolves to, after the `tools.maxTimeout` cap.
 			defaultTimeoutSec: clampTimeout("bash", undefined, cfgToolsMaxTimeout.get(this.session.settings)),
@@ -1108,12 +1109,10 @@ export class BashTool implements AgentTool<BashToolSchema, BashToolDetails> {
 			hasMcpMount: this.#mcpEnabled,
 			hasPty: this.#ptyAvailable || this.#launchEnabled,
 			// `isToolActive` only covers top-level tools; `powershell` is
-			// discoverable and usually mounted under `xd://` instead, where the
-			// routing hint matters most.
-			hasPowerShell:
-				this.session.isToolActive?.("powershell") === true ||
-				this.session.toolCommands?.mountedNames.has("powershell") === true,
-			powerShellMounted: this.session.toolCommands?.mountedNames.has("powershell") === true,
+			// discoverable and usually mounted as a bash tool command instead,
+			// where the routing hint matters most.
+			hasPowerShell: this.session.isToolActive?.("powershell") === true || powerShellMounted,
+			powerShellMounted,
 			// The embedded shell's session env is the shell config env (see bash-executor).
 			builtins: shellBuiltins(shellConfig.env),
 		});

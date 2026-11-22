@@ -10,7 +10,7 @@ Don't trunc output by habit, result will be summarized and saved as an artifact.
 `bash.patterns` allow rules auto-approve only one plain, parseable command. These force a prompt: unquoted `|`, `;`, `&`, `<`, `>`, `(`, `)`, `{a,b}`, `#` comments or line breaks; `$` expansions (`$VAR`, `${…}`, `$(…)`, `$((…))`) or backticks outside single quotes; a `!`/`time` prefix; a glob in the command name{% if allowCompoundCommands %}. Exception: a one-line `&&` chain of literal commands that each match an allow rule (no globs, leading `~`, `cd`/`export`/other shell-state builtins, or `sh`/`env`/`sudo`-style wrappers){% endif %}. `$'…'` counts as literal. Prefer separate or parallel calls over pipes, loops and redirects; pass multi-line text single-quoted, not via heredoc or `$(…)`.
 {% endif %}
 {% if hasPowerShell %}
-PowerShell (pwsh or powershell.exe): NEVER run it from bash; use the `powershell` tool{% if powerShellMounted %} (`write xd://powershell`){% endif %} with `edition` (`"pwsh"` or `"powershell"`).
+PowerShell: NEVER run pwsh or powershell.exe from bash; use the `powershell` tool{% if powerShellMounted %} (here a bash command, see `powershell --help`){% endif %} with `edition` (`"pwsh"` or `"powershell"`).
 {% endif %}
 {% if hasLaunch %}
 Long-lived services:
