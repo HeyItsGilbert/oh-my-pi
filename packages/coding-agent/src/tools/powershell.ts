@@ -13,7 +13,7 @@ import {
 	outputMeta,
 	resolveOutputMaxColumns,
 	resolveOutputSinkArtifactMaxBytes,
-	resolveOutputSinkHeadBytes,
+	resolveOutputSinkWindows,
 } from "./output-meta";
 import { resolveToCwd } from "./path-utils";
 import {
@@ -163,7 +163,7 @@ export class PowerShellTool implements AgentTool<typeof powershellSchema, PowerS
 		const sink = new OutputSink({
 			onChunk: streamTailUpdates(tailBuffer, onUpdate),
 			allocateArtifact: this.session.allocateOutputArtifact,
-			headBytes: resolveOutputSinkHeadBytes(settings),
+			...resolveOutputSinkWindows(settings),
 			artifactMaxBytes: resolveOutputSinkArtifactMaxBytes(settings),
 			maxColumns: resolveOutputMaxColumns(settings),
 		});
